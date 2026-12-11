@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Centrum</title>
+<meta name="theme-color" content="#0d3b2e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Centrum">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+@font-face{font-family:Inter;src:url(fonts/inter-latin-400.woff2)format("woff2");font-weight:400;unicode-range:U+0000-00FF;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-ext-400.woff2)format("woff2");font-weight:400;unicode-range:U+0100-024F;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-500.woff2)format("woff2");font-weight:500;unicode-range:U+0000-00FF;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-ext-500.woff2)format("woff2");font-weight:500;unicode-range:U+0100-024F;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-600.woff2)format("woff2");font-weight:600;unicode-range:U+0000-00FF;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-ext-600.woff2)format("woff2");font-weight:600;unicode-range:U+0100-024F;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-700.woff2)format("woff2");font-weight:700;unicode-range:U+0000-00FF;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-ext-700.woff2)format("woff2");font-weight:700;unicode-range:U+0100-024F;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+button,input,select,textarea{font:inherit;color:inherit}
+body{--txt:#1d1712;--sek:#5a5048;--lin:rgb(60 40 30/.14);--pus:rgb(40 30 20/.13);--szk:color-mix(in srgb,var(--krem) 66%,transparent);--szkb:rgb(255 255 255/.55);--bar:color-mix(in srgb,var(--krem) 55%,transparent);--pole:rgb(255 255 255/.55)}
+@media (prefers-color-scheme:dark){body{--txt:#f1f6f2;--sek:#b9c8c0;--lin:rgb(255 255 255/.14);--pus:rgb(255 255 255/.16);--szk:rgb(12 22 20/.42);--szkb:rgb(255 255 255/.14);--bar:rgb(10 18 16/.45);--pole:rgb(255 255 255/.08)}}
+/* palety „If nature says it fits”: głębokie tło + kremowe szkło (wzór: wyniki/kierunki-dzien-4.html) */
+.paw{--tlo:radial-gradient(70% 45% at 8% 4%,#1d3c9e 0,transparent 72%),radial-gradient(65% 45% at 100% 55%,#c9a24a 0,transparent 70%),radial-gradient(70% 40% at 10% 100%,#1d3c9ecc 0,transparent 70%),#0d3b2e;--tlo-c:radial-gradient(70% 45% at 8% 4%,#1d3c9e99 0,transparent 72%),radial-gradient(65% 45% at 100% 55%,#c9a24a88 0,transparent 70%),#0c0c0c;--krem:#f1ead8;--akc:#1d3c9e;--a2:#b8892c;--akc-c:#8fa6f0}
+.pist{--tlo:radial-gradient(70% 45% at 8% 4%,#9cbf3b 0,transparent 72%),radial-gradient(65% 45% at 100% 55%,#c23a6b 0,transparent 70%),radial-gradient(70% 40% at 10% 100%,#9cbf3bcc 0,transparent 70%),#5d1230;--tlo-c:radial-gradient(70% 45% at 8% 4%,#9cbf3b99 0,transparent 72%),radial-gradient(65% 45% at 100% 55%,#c23a6b88 0,transparent 70%),#0c0c0c;--krem:#f1ead6;--akc:#6f9126;--a2:#9b1f4c;--akc-c:#b5d46a}
+.zim{--tlo:radial-gradient(70% 45% at 8% 4%,#1f8fa3 0,transparent 72%),radial-gradient(65% 45% at 100% 55%,#e0692a 0,transparent 70%),radial-gradient(70% 40% at 10% 100%,#1f8fa3cc 0,transparent 70%),#0b4f5c;--tlo-c:radial-gradient(70% 45% at 8% 4%,#1f8fa399 0,transparent 72%),radial-gradient(65% 45% at 100% 55%,#e0692a88 0,transparent 70%),#0c0c0c;--krem:#f3e6d2;--akc:#127487;--a2:#c8561c;--akc-c:#6cc7d8}
+.figa{--tlo:radial-gradient(70% 45% at 8% 4%,#c9475f 0,transparent 72%),radial-gradient(65% 45% at 100% 55%,#7a3d6b 0,transparent 70%),radial-gradient(70% 40% at 10% 100%,#c9475fcc 0,transparent 70%),#3d1530;--tlo-c:radial-gradient(70% 45% at 8% 4%,#c9475f99 0,transparent 72%),radial-gradient(65% 45% at 100% 55%,#7a3d6b88 0,transparent 70%),#0c0c0c;--krem:#f5e6df;--akc:#a8324f;--a2:#6b2d5c;--akc-c:#ee8ca0}
+.law{--tlo:radial-gradient(70% 45% at 8% 4%,#9a86c9 0,transparent 72%),radial-gradient(65% 45% at 100% 55%,#7f9a76 0,transparent 70%),radial-gradient(70% 40% at 10% 100%,#9a86c9cc 0,transparent 70%),#4b3f78;--tlo-c:radial-gradient(70% 45% at 8% 4%,#9a86c999 0,transparent 72%),radial-gradient(65% 45% at 100% 55%,#7f9a7688 0,transparent 70%),#0c0c0c;--krem:#f2eee6;--akc:#6d5aa8;--a2:#5f7c57;--akc-c:#bcaef0}
+.kok{--tlo:radial-gradient(70% 45% at 8% 4%,#7a5236 0,transparent 72%),radial-gradient(65% 45% at 100% 55%,#d8c2a5 0,transparent 70%),radial-gradient(70% 40% at 10% 100%,#7a5236cc 0,transparent 70%),#3b251a;--tlo-c:radial-gradient(70% 45% at 8% 4%,#7a523699 0,transparent 72%),radial-gradient(65% 45% at 100% 55%,#d8c2a588 0,transparent 70%),#0c0c0c;--krem:#f4ece0;--akc:#6b4428;--a2:#a07a55;--akc-c:#e0c29c}
+@media (prefers-color-scheme:dark){body[class]{--akc:var(--akc-c)}}
+html{background:#0c0c0c}
+html{background:#0c0c0c}
+body{font:17px/1.4 Inter,-apple-system,"SF Pro Text",system-ui,sans-serif;color:var(--txt);-webkit-font-smoothing:antialiased;min-height:100vh;min-height:100dvh}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:var(--tlo)}
+@media (prefers-color-scheme:dark){body:before{background:var(--tlo-c)}}
+::selection{background:var(--akc);color:#fff}
+.num{font-variant-numeric:tabular-nums}
+.hidden{display:none!important}
+:focus-visible{outline:3px solid var(--akc);outline-offset:2px}
+/* Centrum: szkło Wyników w większej skali – tekst min. 17 px, liczby 44 px, jedna rzecz = jedna karta */
+.tytul{padding:calc(env(safe-area-inset-top) + 22px) 22px 16px;color:#fff;text-shadow:0 1px 12px rgb(0 0 0/.25)}
+.tytul p{color:rgb(255 255 255/.88);font-size:17px;font-weight:500}
+.tytul h1{font-size:40px;font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.sek{margin:0 14px 26px}
+.sek>h2{font-size:22px;font-weight:700;letter-spacing:-.015em;margin:0 6px 10px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;color:#fff;text-shadow:0 1px 12px rgb(0 0 0/.25)}
+.sek>h2 span{font-size:17px;font-weight:500;color:rgb(255 255 255/.86);letter-spacing:0}
+.sek>p.pod{color:rgb(255 255 255/.88);font-size:17px;margin:10px 6px 0;text-shadow:0 1px 8px rgb(0 0 0/.25)}
+.kar{background:var(--szk);border-radius:22px;overflow:hidden;backdrop-filter:blur(30px) saturate(1.6);-webkit-backdrop-filter:blur(30px) saturate(1.6);border:1px solid var(--szkb);box-shadow:0 12px 34px rgb(10 30 25/.16)}
+.wiersz{display:flex;align-items:center;gap:14px;padding:14px 18px;min-height:60px;position:relative;width:100%;background:none;border:0;text-align:left;color:inherit;text-decoration:none}
+button.wiersz,a.wiersz{cursor:pointer}
+button.wiersz:active,a.wiersz:active{background:rgb(0 0 0/.06)}
+.wiersz+.wiersz:before,.wiersz+details:before,details+.wiersz:before{content:"";position:absolute;top:0;right:0;left:18px;border-top:.5px solid var(--lin)}
+.nazwa{flex:1;font-size:17px;min-width:0}
+.nazwa small{display:block;color:var(--sek);font-size:15px;margin-top:1px}
+.sekt{color:var(--sek);font-size:17px;flex:none}
+.wewn{padding:18px}
+.duza{font-size:44px;font-weight:700;letter-spacing:-.035em;line-height:1.05}
+.duza small{font-size:19px;font-weight:500;color:var(--sek);letter-spacing:0}
+.etyk{font-size:17px;color:var(--sek);font-weight:500}
+.dwa{display:grid;grid-template-columns:1fr 1fr}
+.dwa>div{padding:18px}
+.dwa>div+div{border-left:.5px solid var(--lin)}
+.pas{height:10px;border-radius:5px;background:var(--pus);margin-top:10px;overflow:hidden}
+.pas i{display:block;height:100%;border-radius:5px}
+/* kafle Startu: jedna liczba, jedno słowo, dotyk = zakładka */
+.kafle{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kafel{display:flex;flex-direction:column;justify-content:space-between;gap:6px;min-height:128px;padding:16px 18px;text-align:left;cursor:pointer;color:inherit;text-decoration:none;font:inherit}
+.kafel:active{transform:scale(.98)}
+.kafel .etyk{display:flex;justify-content:space-between;gap:6px}
+.kafel.szeroki{grid-column:1/-1}
+.menu-slot{padding:14px 18px}
+.menu-slot+.menu-slot{border-top:.5px solid var(--lin)}
+.menu-slot .g{display:flex;align-items:baseline;gap:10px}
+.menu-slot .godz{font-size:17px;color:var(--sek);font-weight:600;min-width:52px}
+.menu-slot b{font-size:17px;flex:1}
+.menu-slot .co{margin:6px 0 0 62px;font-size:17px}
+.menu-slot .co small{display:block;color:var(--sek);font-size:15px}
+.opcje{display:flex;flex-direction:column;gap:8px;margin:10px 0 0 62px}
+.opcja{border:1.5px solid var(--lin);border-radius:14px;padding:10px 14px;background:var(--pole);text-align:left;cursor:pointer;font-size:17px}
+.opcja small{display:block;color:var(--sek);font-size:15px}
+.akcje{display:flex;gap:10px;margin:10px 0 0 62px;flex-wrap:wrap}
+.zjedzone{opacity:.62}
+.check{width:28px;height:28px;border-radius:50%;border:2px solid var(--sek);flex:none;display:grid;place-items:center}
+.check.on{background:var(--akc);border-color:var(--akc)}
+.chev{color:var(--sek);opacity:.6;flex:none}
+.pusto{padding:18px;color:var(--sek);font-size:17px}
+.pole{display:flex;gap:10px;padding:12px 16px;align-items:center}
+.pole input,.pole textarea{flex:1;min-width:0;border:0;border-radius:14px;padding:13px 14px;background:var(--pole);font-size:17px}
+.pole textarea{min-height:96px;resize:vertical}
+.btn{border:0;border-radius:14px;padding:13px 18px;background:var(--akc);color:#fff;font-weight:600;font-size:17px;cursor:pointer;min-height:48px}
+.btn:disabled{opacity:.5}
+.btn.cichy{background:none;color:var(--akc);padding:13px 6px}
+.btn.jasny{background:var(--pole);color:var(--txt)}
+.btn.nie{background:#b8432f}
+.seg{display:flex;background:rgb(255 255 255/.22);border-radius:12px;padding:3px;margin:0 14px 18px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.seg button{flex:1;border:0;background:none;color:#fff;padding:10px;border-radius:10px;font-weight:600;font-size:17px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--krem);color:#1d1712;box-shadow:0 2px 6px rgb(0 0 0/.15)}
+.stan{font-size:15px;font-weight:600;color:var(--sek)}
+.stan.konczy{color:var(--a2)}.stan.brak{color:#c0392b}
+.x{border:0;background:none;color:var(--sek);font-size:26px;line-height:1;padding:4px 8px;cursor:pointer}
+details>summary{list-style:none;cursor:pointer}
+details>summary::-webkit-details-marker{display:none}
+details[open]>summary .chev{transform:rotate(90deg)}
+.tekst{padding:0 18px 18px;font-size:17px;white-space:pre-wrap}
+.ex{padding:12px 18px;border-top:.5px solid var(--lin);font-size:17px}
+.ex .nm{font-weight:600}
+.ex .sm{color:var(--sek);font-size:15px}
+.up{color:#2e8b57}.down{color:#c0392b}
+@media (prefers-color-scheme:dark){.up{color:#7fd6a0}.down{color:#ff8a7a}}
+.palety{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:16px}
+.palety button{border:2px solid transparent;border-radius:14px;padding:12px;background:var(--pole);text-align:left;cursor:pointer}
+.palety button[aria-pressed=true]{border-color:var(--akc)}
+.palety i{display:block;height:30px;border-radius:8px;margin-bottom:8px}
+.palety b{display:block;font-size:17px}
+.palety span{font-size:15px;color:var(--sek)}
+.lejek{padding:6px 18px 16px}
+.lejek .krok{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;padding:8px 0}
+.lejek .krok .pas{grid-column:1/-1;margin-top:0}
+.lejek b{font-size:22px}
+.decyzja{padding:18px}
+.decyzja+.decyzja{border-top:.5px solid var(--lin)}
+.decyzja h3{font-size:19px;font-weight:600;line-height:1.3}
+.decyzja p{color:var(--sek);font-size:17px;margin-top:6px;white-space:pre-wrap}
+.decyzja .akcje{margin:14px 0 0}
+.mail{padding:18px}
+.mail+.mail{border-top:.5px solid var(--lin)}
+.mail h3{font-size:17px;font-weight:600}
+.mail .tresc{font-size:17px;margin-top:8px;white-space:pre-wrap;max-height:9.5em;overflow:hidden}
+.mail.otwarty .tresc{max-height:none}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 104px);transform:translateX(-50%);background:rgb(20 20 20/.9);color:#fff;padding:12px 18px;border-radius:14px;font-size:17px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;max-width:90vw}
+#toast.on{opacity:1}
+#login{max-width:420px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 60px) 14px}
+#login .kar{padding:6px 0}
+#lmsg{color:#fff;margin:12px 6px;min-height:1.4em;text-shadow:0 1px 8px rgb(0 0 0/.3)}
+/* pasek zakładek (telefon): 6 zakładek, dotknięcie zmienia cały ekran */
+nav.tab{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;padding:8px 2px calc(env(safe-area-inset-bottom) + 8px);background:var(--bar);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);border-top:.5px solid var(--lin);z-index:10}
+nav.tab button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;font-weight:600;color:var(--sek);background:none;border:0;flex:1;min-width:0;cursor:pointer;padding:2px 0}
+nav.tab button[aria-current=page]{color:var(--akc)}
+nav.tab svg{width:28px;height:28px}
+main{padding-bottom:calc(env(safe-area-inset-bottom) + 100px)}
+.widok{max-width:680px;margin:0 auto}
+@media (min-width:900px){
+  #app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+  nav.tab{position:sticky;top:0;height:100vh;flex-direction:column;justify-content:flex-start;gap:4px;padding:30px 12px;background:rgb(255 255 255/.22);border-top:0;border-right:1px solid var(--szkb)}
+  @media (prefers-color-scheme:dark){nav.tab{background:rgb(0 0 0/.25)}}
+  nav.tab button{flex:none;flex-direction:row;width:auto;gap:12px;padding:10px 12px;border-radius:12px;font-size:17px;color:#fff;text-shadow:0 1px 8px rgb(0 0 0/.25)}
+  nav.tab button[aria-current=page]{background:rgb(255 255 255/.3);color:#fff}
+  nav.tab svg{width:22px;height:22px}
+  main{padding:10px 22px 40px;min-width:0}
+  #toast{bottom:30px}
+}
+</style>
+</head>
+<body class="paw">
+<div id="login" class="hidden">
+  <div class="tytul" style="padding-left:6px"><p>Zaloguj się</p><h1>Centrum</h1></div>
+  <div class="kar">
+    <div class="pole"><input id="lemail" type="email" autocomplete="username" placeholder="E-mail" aria-label="E-mail"></div>
+    <div class="pole"><input id="lpass" type="password" autocomplete="current-password" placeholder="Hasło" aria-label="Hasło"></div>
+    <div class="pole"><button class="btn" id="bLogin" style="flex:1">Zaloguj</button></div>
+  </div>
+  <p id="lmsg" role="status"></p>
+</div>
+
+<div id="app" class="hidden">
+<nav class="tab" aria-label="Zakładki">
+  <button data-v="start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/></svg>Start</button>
+  <button data-v="trening"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4M6 8v8M18 8v8M21 10v4M6 12h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Trening</button>
+  <button data-v="praca"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7" width="17" height="12" rx="2.5" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>Praca</button>
+  <button data-v="kasa"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M3 10h18M7 15h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Kasa</button>
+  <button data-v="zespol"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3.2" stroke="currentColor" stroke-width="1.8" fill="none"/><circle cx="16.5" cy="10" r="2.5" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M14.5 15c2.5-.4 4.7.9 5.5 4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>Zespół</button>
+  <button data-v="wiecej"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="18.5" cy="12" r="1.8" fill="currentColor"/></svg>Więcej</button>
+</nav>
+<main>
+  <section id="v-start" class="widok">
+    <div class="tytul"><p id="startData"></p><h1>Centrum</h1></div>
+    <div class="sek"><div class="kar dwa" id="jedzenie"></div></div>
+    <div class="sek"><h2>Menu na dziś <span id="menuPod"></span></h2><div class="kar" id="menu"></div></div>
+    <div class="sek"><div class="kafle" id="kafle"></div></div>
+    <div class="sek"><h2>Powiedz</h2><div class="kar">
+      <div class="pole"><textarea id="powTxt" aria-label="Co chcesz powiedzieć zespołowi" placeholder="Mikrofon na klawiaturze albo pisz. Zapisuje się od razu."></textarea></div>
+      <div class="pole"><button class="btn" id="powGo" style="flex:1">Zapisz</button></div>
+      <div id="powLista"></div>
+    </div></div>
+    <div class="sek"><h2>Modlitwy</h2><div class="kar" id="modlitwy"></div></div>
+    <div class="sek"><h2>Linki</h2><div class="kar" id="linki"></div></div>
+  </section>
+
+  <section id="v-trening" class="widok hidden">
+    <div class="tytul"><p id="trenPod"></p><h1>Trening</h1></div>
+    <div class="sek"><h2>Ten tydzień</h2><div class="kar" id="wWeek"></div></div>
+    <div class="sek"><h2>Powiedz trening</h2><div class="kar">
+      <div class="pole"><textarea id="gTTxt" aria-label="Jaki trening zrobiłeś" placeholder="np. przysiad 3x10 100 kg, wyciskanie 80 kg 8, 8, 7"></textarea></div>
+      <div class="pole"><button class="btn" id="gTGo" style="flex:1">Rozpoznaj</button></div>
+      <div id="gTPrev"></div>
+    </div></div>
+    <div class="sek"><h2>Plany</h2><div id="wPlans"></div></div>
+    <div class="sek"><details class="kar"><summary class="wiersz"><span class="nazwa">Postęp</span><svg class="chev" width="9" height="14" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5l5 5-5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></summary><div id="wProg"></div></details></div>
+    <div class="sek"><details class="kar"><summary class="wiersz"><span class="nazwa">Historia <small id="wHistN"></small></span><svg class="chev" width="9" height="14" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5l5 5-5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></summary><div id="wList"></div></details></div>
+  </section>
+
+  <section id="v-praca" class="widok hidden">
+    <div class="tytul"><p>Agencja i Nasze HighLevel</p><h1>Praca</h1></div>
+    <div class="sek"><div class="kar dwa" id="maile"></div><p class="pod" id="mailePod"></p></div>
+    <div class="sek"><h2>Firmy w lejku</h2><div id="lejki"></div></div>
+    <div class="sek"><h2>Szkice do oceny <span id="szkiceN"></span></h2><div class="kar" id="szkice"></div></div>
+    <div class="sek"><h2>Cele na miesiąc</h2><div class="kar" id="celeFirm"></div></div>
+  </section>
+
+  <section id="v-kasa" class="widok hidden">
+    <div class="tytul"><p id="kasaPod"></p><h1>Kasa</h1></div>
+    <div class="sek"><div class="kar wewn" id="wydatki"></div></div>
+    <div class="sek"><h2>Wpływy w tym miesiącu</h2><div class="kar" id="wplywy"></div></div>
+    <div class="sek"><h2>Wyciąg z mBanku</h2><div class="kar">
+      <div class="wiersz"><span class="nazwa" id="wyciagStan"></span></div>
+      <div class="pole"><label class="btn" style="flex:1;text-align:center">Wgraj plik CSV<input id="csv" type="file" accept=".csv,text/csv" class="hidden"></label></div>
+    </div><p class="pod">mBank → Historia → Eksportuj → CSV. Raz w miesiącu wystarczy.</p></div>
+  </section>
+
+  <section id="v-zespol" class="widok hidden">
+    <div class="tytul"><p id="zespolPod"></p><h1>Zespół</h1></div>
+    <div class="sek"><h2>Decyzje <span id="decN"></span></h2><div class="kar" id="decyzje"></div></div>
+    <div class="sek"><h2>Agenci</h2><div class="kar" id="agenci"></div></div>
+  </section>
+
+  <section id="v-wiecej" class="widok hidden">
+    <div class="tytul"><p>Rzadziej potrzebne</p><h1>Więcej</h1></div>
+    <div class="sek"><h2>Cele</h2><div class="kar" id="cele"></div></div>
+    <div class="sek"><h2>Zakupy <span id="zakupyPod"></span></h2>
+      <div class="seg" role="group" aria-label="Lista" style="margin:0 0 12px"><button id="tZ" aria-pressed="true">Dla mnie</button><button id="tS" aria-pressed="false">Spiżarnia</button></div>
+      <div class="kar hidden" id="spBuy" style="margin-bottom:12px"><div class="wiersz"><span class="nazwa"><b>Do kupienia</b></span></div><div id="spBuyList"></div></div>
+      <div class="kar">
+        <div class="pole"><input id="iNew" placeholder="Dodaj produkt" aria-label="Produkt"><input id="iQty" placeholder="ilość" aria-label="Ilość" style="max-width:90px;flex:none"><button class="btn" id="iAdd" aria-label="Dodaj">+</button></div>
+        <div id="items"></div>
+      </div><div id="iHint"></div>
+    </div>
+    <div class="sek"><h2>Automaty <span id="autN"></span></h2><div class="kar" id="automaty"></div></div>
+    <div class="sek"><h2>Kolory</h2><div class="kar"><div class="palety" id="palety" role="group" aria-label="Paleta"></div></div><p class="pod">Tryb ciemny włącza się sam razem z telefonem.</p></div>
+    <div class="sek"><div class="kar"><button class="wiersz" id="logout"><span class="nazwa" style="color:#c0392b">Wyloguj</span></button></div></div>
+  </section>
+</main>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+// Paleta przed pierwszym malowaniem – bez mignięcia domyślnych kolorów.
+try { const p = localStorage.getItem('centrum.paleta'); if (p) document.body.className = p; } catch {}
+</script>
+<script src="vendor/supabase.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

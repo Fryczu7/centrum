@@ -29,7 +29,7 @@ const chev = () => el('span', { class: 'chev', html: '<svg width="9" height="14"
 const pusto = t => el('div', { class: 'pusto' }, t);
 const odm = (n, a, b, c) => n === 1 ? a : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? b : c;
 // Adresy linków są w bazie (settings.ui.centrum_linki), nie w kodzie: repo jest publiczne, a arkusz ZT jest edytowalny dla każdego z linkiem.
-const linki = () => Array.isArray(cfg.ui?.centrum_linki) ? cfg.ui.centrum_linki : [];
+const linki = () => (Array.isArray(cfg.ui?.centrum_linki) ? cfg.ui.centrum_linki : []).filter(x => Array.isArray(x) && /^https:\/\//i.test(String(x[1])));
 const link = nazwa => linki().find(([n]) => n.toLowerCase().includes(nazwa))?.[1] || null;
 const ODBIORCA_POWIEDZ = 'Argus Strażnik';
 

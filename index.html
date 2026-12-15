@@ -110,6 +110,8 @@ details[open]>summary .chev{transform:rotate(90deg)}
 .ex .nm{font-weight:600}
 .ex .sm{color:var(--sek);font-size:15px}
 .up{color:#2e8b57}.down{color:#c0392b}
+.wyloguj{color:#9e2417;font-weight:600}
+@media (prefers-color-scheme:dark){.wyloguj{color:#ff8a7a}}
 @media (prefers-color-scheme:dark){.up{color:#7fd6a0}.down{color:#ff8a7a}}
 .palety{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:16px}
 .palety button{border:2px solid transparent;border-radius:14px;padding:12px;background:var(--pole);text-align:left;cursor:pointer}
@@ -240,7 +242,7 @@ main{padding-bottom:calc(env(safe-area-inset-bottom) + 100px)}
     </div>
     <div class="sek"><h2>Automaty <span id="autN"></span></h2><div class="kar" id="automaty"></div></div>
     <div class="sek"><h2>Kolory</h2><div class="kar"><div class="palety" id="palety" role="group" aria-label="Paleta"></div></div><p class="pod">Tryb ciemny włącza się sam razem z telefonem.</p></div>
-    <div class="sek"><div class="kar"><button class="wiersz" id="logout"><span class="nazwa" style="color:#c0392b">Wyloguj</span></button></div></div>
+    <div class="sek"><div class="kar"><button class="wiersz" id="logout"><span class="nazwa wyloguj">Wyloguj</span></button></div></div>
   </section>
 </main>
 </div>
